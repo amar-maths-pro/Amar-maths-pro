@@ -5336,6 +5336,35 @@ updateHomeCloudBadge();
 syncFromIndexedDBOnBoot();
 })();
 </script>
+ remote = await res.json();
+
+    if (remote && Number(remote.updatedAt  0) > Number(localBundle.updatedAt  0)) {
+      localStorage.setItem(FULL_CLOUD_CONFIG.docKey, JSON.stringify(remote));
+      if (Array.isArray(remote.links)) {
+        localStorage.setItem('amar_maths_links_v1', JSON.stringify(remote.links));
+      }
+      localStorage.setItem('amar_maths_links_updated_at', String(remote.updatedAt));
+      setFullCloudStatus('محدّث من السحابة', 'synced');
+      return remote;
+    }
+
+    if (Number(localBundle.updatedAt  0) > Number(remote?.updatedAt  0)) {
+      await saveFullBundleInstant(localBundle);
+    }
+    return localBundle;
+  } catch (_) {
+    return localBundle;
+  }
+}
+
+window.addEventListener('online', flushPendingCloudQueue);
+window.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && navigator.onLine && FULL_CLOUD_CONFIG.endpoint && !FULL_CLOUD_CONFIG.endpoint.includes('YOUR-CLOUD-ENDPOINT')) {
+    const bundle = buildFullBundle();
+    navigator.sendBeacon?.(FULL_CLOUD_CONFIG.endpoint, JSON.stringify(bundle));
+  }
+});
+ </script>
  <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
