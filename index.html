@@ -5336,5 +5336,13 @@ updateHomeCloudBadge();
 syncFromIndexedDBOnBoot();
 })();
 </script>
+ <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/Amar-maths-pro/sw.js');
+    });
+  }
+</script>
 </body>
+
 </html>
