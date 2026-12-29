@@ -5343,6 +5343,146 @@ syncFromIndexedDBOnBoot();
     });
   }
 </script>
-</body>
+ [29/12/2026 20:53] Amar arab: <!-- مكتبة Firebase (الإصدار 10.12.2) -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getFirestore,
+    doc,
+    setDoc,
+    getDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+  // 1) ضع بيانات مشروعك الحقيقية من Firebase Console هنا
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT_ID.appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  };
+
+  // إعدادات التخزين والمستند
+  const STORAGE_KEY = "amar_maths_db";
+  const DOC_COLLECTION = "platform_data";
+  const DOC_ID = "amar_maths_pro_v1";
+
+  // التحقق من إدخال الإعدادات قبل التهيئة
+  const isConfigured =
+    firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("YOUR_API_KEY") &&
+    firebaseConfig.projectId && !firebaseConfig.projectId.includes("YOUR_PROJECT_ID");
+
+  let db = null;
+  if (isConfigured) {
+    const app = initializeApp(firebaseConfig);
+    db = getFirestore(app);
+  } else {
+    console.warn("⚠️ يرجى استبدال قيم firebaseConfig ببيانات مشروعك من Firebase Console.");
+  }
+
+  // قراءة آمنة من localStorage
+  function safeReadLocalStorage(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return (parsed && typeof parsed === "object") ? parsed : {};
+    } catch (e) {
+      console.error("❌ بيانات localStorage غير صالحة بصيغة JSON:", e);
+      return {};
+    }
+  }
+
+  // متغير لمنع إرسال طلبين في نفس الوقت
+  let isBusy = false;
+
+  // دالة الحفظ السحابي
+  window.saveToCloud = async function (customData = null) {
+    if (!db) {
+      alert("لم يتم ضبط إعدادات Firebase بعد.");
+      return false;
+    }
+    if (isBusy) return false;
+    if (!navigator.onLine) {
+      alert("لا يوجد اتصال بالإنترنت حالياً.");
+      return false;
+    }
+
+    isBusy = true;
+    try {
+      const payload = (customData !== null && customData !== undefined)
+        ? customData
+        : safeReadLocalStorage(STORAGE_KEY);
+
+      // التحقق من عدم إرسال بيانات غير صالحة
+      if (typeof payload !== "object" || payload === null) {
+        throw new Error("نوع البيانات غير مدعوم للحفظ (يجب أن يكون كائن JSON).");
+      }
+
+      // ملاحظة: استبدلنا merge: true باستبدال الحقل data بالكامل لضمان حذف العناصر المحذوفة محلياً
+      await setDoc(doc(db, DOC_COLLECTION, DOC_ID), {
+        data: payload,
+        updatedAt: serverTimestamp()
+      });
+
+      console.log("✅ تم الحفظ السحابي بنجاح");
+      alert("تم حفظ البيانات سحابياً بنجاح ☁️✅");
+      return true;
+    } catch (error) {
+      console.error("❌ خطأ في الحفظ السحابي:", error);
+      alert("تعذّر الحفظ السحابي، تأكد من الاتصال وصلاحيات Firestore Rules.");
+      return false;
+    } finally {
+      isBusy = false;
+    }
+  };
+
+// دالة الاسترجاع من السحابة
+window.loadFromCloud = async function (autoReload = true) {
+  if (!db) {
+    alert("لم يتم ضبط إعدادات Firebase بعد.");
+    return null;
+  }
+  if (isBusy) return null;
+  if (!navigator.onLine) {
+    alert("لا يوجد اتصال بالإنترنت حالياً.");
+    return null;
+  }
+
+  isBusy = true;
+  try {
+    const snap = await getDoc(doc(db, DOC_COLLECTION, DOC_ID));
+
+    if (!snap.exists()) {
+      alert("لا توجد نسخة محفوظة في السحابة بعد.");
+      return null;
+    }
+
+    const docData = snap.data();
+    if (!docData || docData.data === undefined || docData.data === null) {
+      alert("النسخة المحفوظة في السحابة فارغة أو تالفة.");
+      return null;
+    }
+
+    const cloudData = docData.data;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cloudData));
+
+    console.log("✅ تم استرجاع البيانات من السحابة");
+    alert("تمت مزامنة واسترجاع البيانات من السحابة ☁️🔄");
+
+    if (autoReload) location.reload();
+    return cloudData;
+  } catch (error) {
+    console.error("❌ خطأ في الاسترجاع السحابي:", error);
+    alert("تعذّر الاتصال بالسحابة أو قراءة البيانات.");
+    return null;
+  } finally {
+    isBusy = false;
+  }
+};
+ </script>
+</body>
 </html>
+
