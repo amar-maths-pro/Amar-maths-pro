@@ -85,14 +85,8 @@ self.addEventListener('fetch', (event) => {
             }
             return response;
           })
-          .catch(() => cached);
+          .catch(() => cached || null);
 
-        if (cached) return cached;
-        return (
-          networkFetch ||
-          caches.match('./index.html')
-        );
-      })
-    );
-  }
-});
+        
+if (cached) return cached;
+return networkFetch.then((response) => response || caches.match('./index.html'));
