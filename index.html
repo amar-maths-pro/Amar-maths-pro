@@ -288,6 +288,9 @@ body { background: #ffffff !important; color: #000000 !important; padding: 0 !im
 #print-area .math-expr { color: #000000 !important; }
 }
 </style>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#09111e">
+<link rel="apple-touch-icon" href="./icon-192.png">
 </head>
 <body>
 
@@ -1465,7 +1468,21 @@ const DEFAULT_PRESERVED_LINKS = [
 { id: 'def-book-3m', title: 'الكتاب المدرسي لمادة الرياضيات — السنة الثالثة متوسط (3م)', url: 'https://www.onps.dz/', desc: 'الكتاب المدرسي الرسمي للجيل الثاني — أنشطة وتمارين السنة الثالثة متوسط.', cat: 'ملخصات الدروس', subCat: 'السنة 3م' },
 { id: 'def-ref-3m', title: 'كتاب التميز في الرياضيات (ملخصات الدروس والبرهان الهندسي) — 3م', url: 'https://www.education.gov.dz/', desc: 'مرجع شامل لملخصات الدروس والتمارين المحلولة للسنة الثالثة متوسط.', cat: 'ملخصات الدروس', subCat: 'السنة 3م' },
 { id: 'def-book-4m', title: 'الكتاب المدرسي لمادة الرياضيات — السنة الرابعة متوسط (4م)', url: 'https://www.onps.dz/', desc: 'الكتاب المدرسي الرسمي للجيل الثاني — التحضير لشهادة التعليم المتوسط BEM.', cat: 'ملخصات الدروس', subCat: 'السنة 4م' },
-{ id: 'def-ref-4m', title: 'كتاب التميز في الرياضيات (ملخصات الدروس وحوليات BEM) — 4م', url: 'https://www.education.gov.dz/', desc: 'مرجع شامل لملخصات الدروس، القواعد المنهجية، وتمارين الشهادات للسنة الرابعة متوسط.', cat: 'ملخصات الدروس', subCat: 'السنة 4م' }
+{ id: 'def-ref-4m', title: 'كتاب التميز في الرياضيات (ملخصات الدروس وحوليات BEM) — 4م', url: 'https://www.education.gov.dz/', desc: 'مرجع شامل لملخصات الدروس، القواعد المنهجية، وتمارين الشهادات للسنة الرابعة متوسط.', cat: 'ملخصات الدروس', subCat: 'السنة 4م' },
+
+{ id: 'def-oly-more', title: 'مواضيع أولمبياد الرياضيات الإضافية والتمارين المتقدمة', url: 'https://www.education.gov.dz/', desc: 'مجموعة مواضيع وتحديات أولمبياد رياضيات إضافية مع الحلول النموذجية (يمكنك تعديل الرابط من إدارة الروابط).', cat: 'أولمبياد الرياضيات', subCat: 'موضوع أولمبياد خارجي' },
+{ id: 'def-guide-1m', title: 'دليل الأستاذ لمادة الرياضيات — السنة 1م', url: 'https://www.education.gov.dz/', desc: 'الدليل البيداغوجي وحلول أنشطة وتمارين الكتاب المدرسي للسنة الأولى متوسط.', cat: 'وثائق الأستاذ', subCat: 'دليل الأستاذ' },
+{ id: 'def-guide-2m', title: 'دليل الأستاذ لمادة الرياضيات — السنة 2م', url: 'https://www.education.gov.dz/', desc: 'الدليل البيداغوجي وحلول أنشطة وتمارين الكتاب المدرسي للسنة الثانية متوسط.', cat: 'وثائق الأستاذ', subCat: 'دليل الأستاذ' },
+{ id: 'def-guide-3m', title: 'دليل الأستاذ لمادة الرياضيات — السنة 3م', url: 'https://www.education.gov.dz/', desc: 'الدليل البيداغوجي وحلول أنشطة وتمارين الكتاب المدرسي للسنة الثالثة متوسط.', cat: 'وثائق الأستاذ', subCat: 'دليل الأستاذ' },
+{ id: 'def-guide-4m', title: 'دليل الأستاذ لمادة الرياضيات — السنة 4م', url: 'https://www.education.gov.dz/', desc: 'الدليل البيداغوجي وحلول أنشطة وتمارين الكتاب المدرسي للسنة الرابعة متوسط.', cat: 'وثائق الأستاذ', subCat: 'دليل الأستاذ' },
+{ id: 'def-curr-1m', title: 'المنهاج الرسمي والوثيقة المرافقة — السنة 1م', url: 'https://www.education.gov.dz/', desc: 'المخططات السنوية والكفاءات المستهدفة للسنة الأولى متوسط.', cat: 'وثائق الأستاذ', subCat: 'المنهاج الرسمي' },
+{ id: 'def-curr-2m', title: 'المنهاج الرسمي والوثيقة المرافقة — السنة 2م', url: 'https://www.education.gov.dz/', desc: 'المخططات السنوية والكفاءات المستهدفة للسنة الثانية متوسط.', cat: 'وثائق الأستاذ', subCat: 'المنهاج الرسمي' },
+{ id: 'def-curr-3m', title: 'المنهاج الرسمي والوثيقة المرافقة — السنة 3م', url: 'https://www.education.gov.dz/', desc: 'المخططات السنوية والكفاءات المستهدفة للسنة الثالثة متوسط.', cat: 'وثائق الأستاذ', subCat: 'المنهاج الرسمي' },
+{ id: 'def-curr-4m', title: 'المنهاج الرسمي والوثيقة المرافقة — السنة 4م', url: 'https://www.education.gov.dz/', desc: 'المخططات السنوية والكفاءات المستهدفة للسنة الرابعة متوسط.', cat: 'وثائق الأستاذ', subCat: 'المنهاج الرسمي' },
+{ id: 'def-prog-1m', title: 'التدرج السنوي لبناء التعلمات 2026/2027 — السنة 1م', url: 'https://www.education.gov.dz/', desc: 'التوزيع الزمني الرسمي للمقاطع التعليمية للسنة الأولى متوسط.', cat: 'وثائق الأستاذ', subCat: 'التوزيع والتدرجات' },
+{ id: 'def-prog-2m', title: 'التدرج السنوي لبناء التعلمات 2026/2027 — السنة 2م', url: 'https://www.education.gov.dz/', desc: 'التوزيع الزمني الرسمي للمقاطع التعليمية للسنة الثانية متوسط.', cat: 'وثائق الأستاذ', subCat: 'التوزيع والتدرجات' },
+{ id: 'def-prog-3m', title: 'التدرج السنوي لبناء التعلمات 2026/2027 — السنة 3م', url: 'https://www.education.gov.dz/', desc: 'التوزيع الزمني الرسمي للمقاطع التعليمية للسنة الثالثة متوسط.', cat: 'وثائق الأستاذ', subCat: 'التوزيع والتدرجات' },
+{ id: 'def-prog-4m', title: 'التدرج السنوي لبناء التعلمات 2026/2027 — السنة 4م (BEM)', url: 'https://www.education.gov.dz/', desc: 'التوزيع الزمني الرسمي للمقاطع التعليمية للسنة الرابعة متوسط.', cat: 'وثائق الأستاذ', subCat: 'التوزيع والتدرجات' }
 ];
 
 const IGNORED_STORAGE_KEYS = new Set([
@@ -3901,24 +3918,37 @@ const KWIZ_QUESTIONS = [
 { q: 'الكتابة العلمية للعدد <span class="math-expr">4500</span> هي:', opts: ['<span class="math-opt">45 × 10²</span>', '<span class="math-opt">4.5 × 10³</span>', '<span class="math-opt">0.45 × 10⁴</span>', '<span class="math-opt">4.5 × 10²</span>'], ans: 1, exp: 'في الكتابة العلمية <span class="math-expr">a × 10ⁿ</span> يجب أن يكون <span class="math-expr">1 ≤ a &lt; 10</span>، إذن <span class="math-expr">4500 = 4.5 × 10³</span>.' }
 ];
 
-let kwizIdx = 0, kwizScore = 0, kwizAnswered = false;
-function restartKwiz() { kwizIdx = 0; kwizScore = 0; kwizAnswered = false; renderKwiz(document.getElementById('section-content')); }
+let kwizIdx = 0, kwizScore = 0, kwizAnswered = false, kwizPool = [];
+function shuffleKwizArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function restartKwiz() {
+  kwizPool = shuffleKwizArray(KWIZ_QUESTIONS).slice(0, Math.min(10, KWIZ_QUESTIONS.length));
+  kwizIdx = 0; kwizScore = 0; kwizAnswered = false;
+  renderKwiz(document.getElementById('section-content'));
+}
 function nextKwiz() { kwizIdx++; kwizAnswered = false; renderKwiz(document.getElementById('section-content')); }
 function printKwizSummary(score, mention) {
 printDocument('كشف تقييم اختبار Kwiz (/20)', `<div style="text-align:center; padding: 16px; border: 2px solid #000; margin-bottom: 14px;"><h2 style="margin:0 0 8px;">نتيجة الاختبار التقييمي في الرياضيات</h2><p style="font-size: 22px; font-weight: 900; margin: 4px 0;">العلامة المحصّل عليها: ${score} / 20</p><p style="font-size: 16px; font-weight: bold; margin: 4px 0;">التقدير: ${mention}</p></div><p>تم إجراء هذا الاختبار التفاعلي عبر منصة الأستاذ أعمر أعراب الرقمية (Amar Maths).</p>`);
 }
 
 function renderKwiz(container) {
-if (kwizIdx >= KWIZ_QUESTIONS.length) {
+if (!kwizPool.length) { restartKwiz(); return; }
+if (kwizIdx >= kwizPool.length) {
 const mention = kwizScore >= 18 ? 'ممتاز 🏆' : kwizScore >= 14 ? 'جيد جداً 🌟' : kwizScore >= 10 ? 'مقبول 👍' : 'يحتاج مراجعة 📚';
 container.innerHTML = `<div class="b-card gold-active p-6 text-center space-y-4"><div class="text-4xl">🎓</div><h3 class="text-lg font-extrabold text-amber-300">انتهى اختبار Kwiz!</h3><div class="text-3xl font-black text-white">${kwizScore} / 20</div><p class="text-sm font-bold text-emerald-300">التقدير: ${mention}</p><div class="flex items-center justify-center gap-2 flex-wrap pt-1"><button onclick="restartKwiz()" class="dark-pill active-pill px-5 py-2.5 rounded-xl text-xs font-black">إعادة الاختبار ↻</button><button onclick="printKwizSummary(${kwizScore}, '${escapeAttr(mention)}')" class="dark-pill px-4 py-2.5 rounded-xl text-xs font-bold">🖨️ طباعة النتيجة A4</button></div></div>`;
 return;
 }
-const item = KWIZ_QUESTIONS[kwizIdx];
+const item = kwizPool[kwizIdx];
 container.innerHTML = `
 <div class="b-card p-4 space-y-4">
-<div class="flex items-center justify-between text-xs font-bold text-slate-300"><span>السؤال ${kwizIdx + 1} من ${KWIZ_QUESTIONS.length}</span><span class="text-amber-300">النتيجة: ${kwizScore} / 20</span></div>
-<div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-l from-amber-400 to-amber-600 transition-all" style="width: ${(kwizIdx / KWIZ_QUESTIONS.length) * 100}%"></div></div>
+<div class="flex items-center justify-between text-xs font-bold text-slate-300"><span>السؤال ${kwizIdx + 1} من ${kwizPool.length}</span><span class="text-amber-300">النتيجة: ${kwizScore} / 20</span></div>
+<div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-l from-amber-400 to-amber-600 transition-all" style="width: ${(kwizIdx / kwizPool.length) * 100}%"></div></div>
 <h3 class="text-sm sm:text-base font-extrabold text-white leading-relaxed">${item.q}</h3>
 <div class="space-y-2" id="kwiz-opts">${item.opts.map((opt, i) => `<button onclick="answerKwiz(${i}, this)" class="dark-pill w-full text-right px-4 py-3 rounded-xl text-xs sm:text-sm font-bold">${opt}</button>`).join('')}</div>
 <div id="kwiz-exp-box" class="hidden text-xs sm:text-sm text-sky-200 bg-slate-950/80 border border-sky-400/35 rounded-xl p-3 leading-relaxed"></div>
@@ -3930,7 +3960,7 @@ container.innerHTML = `
 function answerKwiz(choice, btn) {
 if (kwizAnswered) return;
 kwizAnswered = true;
-const item = KWIZ_QUESTIONS[kwizIdx];
+const item = kwizPool[kwizIdx];
 const buttons = document.querySelectorAll('#kwiz-opts button');
 buttons[item.ans].style.borderColor = '#22c55e';
 buttons[item.ans].style.background = 'rgba(34, 197, 94, 0.25)';
@@ -4695,10 +4725,12 @@ container.innerHTML = `
 <p class="text-xs text-slate-300 leading-relaxed">أستاذ مادة الرياضيات للطور المتوسط • سلسلة التميز للمراجعة والتحضير لشهادة التعليم المتوسط (BEM).</p>
 <button onclick="copyPlatformPromo()" class="dark-pill active-pill px-4 py-2 rounded-xl text-xs font-black">📋 نسخ بطاقة تعريف المنصة للمشاركة</button>
 </div>
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-<a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="b-card b-btn p-4 flex flex-col items-center gap-2 text-center"><span class="text-2xl">✈️</span><span class="text-xs font-extrabold text-sky-300">قناة التيليجرام</span><span class="text-[11px] text-slate-400">ملخصات وسلاسل PDF</span></a>
-<a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" class="b-card b-btn p-4 flex flex-col items-center gap-2 text-center"><span class="text-2xl">▶️</span><span class="text-xs font-extrabold text-rose-400">قناة اليوتيوب</span><span class="text-[11px] text-slate-400">دروس وحلول مشروحة</span></a>
-<a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" class="b-card b-btn p-4 flex flex-col items-center gap-2 text-center"><span class="text-2xl">📘</span><span class="text-xs font-extrabold text-blue-400">صفحة الفيسبوك</span><span class="text-[11px] text-slate-400">تواصل ومستجدات يومية</span></a>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+<a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="b-card b-btn p-4 flex flex-col items-center gap-2 text-center"><span class="text-2xl">✈️</span><span class="text-xs font-extrabold text-sky-300">تيليجرام</span><span class="text-[11px] text-slate-400">ملخصات وسلاسل PDF</span></a>
+<a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" class="b-card b-btn p-4 flex flex-col items-center gap-2 text-center"><span class="text-2xl">📘</span><span class="text-xs font-extrabold text-blue-400">فيسبوك</span><span class="text-[11px] text-slate-400">Amar maths Pro</span></a>
+<a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" class="b-card b-btn p-4 flex flex-col items-center gap-2 text-center"><span class="text-2xl">▶️</span><span class="text-xs font-extrabold text-rose-400">يوتيوب</span><span class="text-[11px] text-slate-400">دروس وحلول مشروحة</span></a>
+<a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="b-card b-btn p-4 flex flex-col items-center gap-2 text-center"><span class="text-2xl">🎵</span><span class="text-xs font-extrabold text-cyan-300">تيك توك</span><span class="text-[11px] text-slate-400">فيديوهات ومقتطفات سريعة</span></a>
+<a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="b-card b-btn p-4 flex flex-col items-center gap-2 text-center"><span class="text-2xl">📸</span><span class="text-xs font-extrabold text-pink-400">إنستغرام</span><span class="text-[11px] text-slate-400">بطاقات وتمارين يومية</span></a>
 </div>
 ${renderCategoryLinksBlock('عام', 'روابط عامة إضافية', { showRecoverBtn: true })}
 `;
@@ -4971,7 +5003,11 @@ return null;
 
 async function analyzeExerciseWithGeminiVision(imgObj, noteText, apiKey, modelName) {
 const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent`;
-const prompt = `أنت أستاذ رياضيات خبير في الطور المتوسط الجزائري (1م إلى 4م - منهاج BEM). افحص صورة التمرين المرفقة بعناية${noteText ? ` مع ملاحظة التلميذ: "${noteText}"` : ''}. أجب بصيغة JSON فقط بدون أي نص خارج JSON، وبالحقول: {"topic":"عنوان الدرس","extractedText":"تفريغ التمرين","hint":"تلميح دون كشف النتيجة","guidedSteps":"خطوات متدرجة","fullSolution":"الحل النموذجي الكامل"}`;
+const prompt = `أنت مستشار خبير وصارم في مادة الرياضيات للطور المتوسط الجزائري (1م إلى 4م - منهاج BEM) تحت إشراف الأستاذ أعمر أعراب.
+التزم بالصرامة المنهجية والعلمية: لا تعطِ الجواب المباشر أبداً في البداية، بل افرض على التلميذ التفكير والتبرير الرياضي الدقيق (الترميز، الوحدات، الشروط مثل التوازي أو استقامية النقط بنفس الترتيب).
+افحص صورة التمرين المرفقة بعناية${noteText ? ` مع ملاحظة التلميذ: "${noteText}"` : ''}.
+أجب بصيغة JSON فقط بدون أي نص خارج JSON، وبالحقول:
+{"topic":"عنوان الدرس","extractedText":"تفريغ التمرين","hint":"تلميح صارم يوجّه التلميذ للسؤال الصحيح دون كشف النتيجة","guidedSteps":"خطوات متدرجة تتطلب من التلميذ التحقق من كل شرط رياضي","fullSolution":"الحل النموذجي الكامل والمبرّر بدقة مع التنبيه للأخطاء الشائعة"}`;
 const res = await fetch(endpoint, {
 method: 'POST',
 headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
@@ -5343,7 +5379,7 @@ syncFromIndexedDBOnBoot();
     });
   }
 </script>
-<!-- مكتبة Firebase (الإصدار 10.12.2) -->
+<!-- مكتبة Firebase (الإصدار 10.12.2) - حفظ تلقائي سحابي موحّد -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import {
@@ -5354,7 +5390,6 @@ syncFromIndexedDBOnBoot();
     serverTimestamp
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  // 1) ضع بيانات مشروعك الحقيقية من Firebase Console هنا
   const firebaseConfig = {
     apiKey: "YOUR_API_KEY",
     authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
@@ -5364,125 +5399,96 @@ syncFromIndexedDBOnBoot();
     appId: "YOUR_APP_ID"
   };
 
-  // إعدادات التخزين والمستند
-  const STORAGE_KEY = "amar_maths_db";
+  const LINKS_STORAGE_KEY = "amar_maths_saved_links_v1";
+  const TOMBSTONES_STORAGE_KEY = "amar_maths_links_tombstones_v1";
   const DOC_COLLECTION = "platform_data";
   const DOC_ID = "amar_maths_pro_v1";
 
-  // التحقق من إدخال الإعدادات قبل التهيئة
   const isConfigured =
     firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("YOUR_API_KEY") &&
     firebaseConfig.projectId && !firebaseConfig.projectId.includes("YOUR_PROJECT_ID");
 
   let db = null;
+  let isBusy = false;
+  let autoSaveTimer = null;
+
   if (isConfigured) {
     const app = initializeApp(firebaseConfig);
     db = getFirestore(app);
-  } else {
-    console.warn("⚠️ يرجى استبدال قيم firebaseConfig ببيانات مشروعك من Firebase Console.");
   }
 
-  // قراءة آمنة من localStorage
-  function safeReadLocalStorage(key) {
+  function getFullPayload() {
     try {
-      const raw = localStorage.getItem(key);
-      if (!raw) return {};
-      const parsed = JSON.parse(raw);
-      return (parsed && typeof parsed === "object") ? parsed : {};
+      return {
+        links: JSON.parse(localStorage.getItem(LINKS_STORAGE_KEY) || "[]"),
+        tombstones: JSON.parse(localStorage.getItem(TOMBSTONES_STORAGE_KEY) || "[]")
+      };
     } catch (e) {
-      console.error("❌ بيانات localStorage غير صالحة بصيغة JSON:", e);
-      return {};
+      return { links: [], tombstones: [] };
     }
   }
 
-  // متغير لمنع إرسال طلبين في نفس الوقت
-  let isBusy = false;
-
-  // دالة الحفظ السحابي
-  window.saveToCloud = async function (customData = null) {
-    if (!db) {
-      alert("لم يتم ضبط إعدادات Firebase بعد.");
-      return false;
-    }
-    if (isBusy) return false;
-    if (!navigator.onLine) {
-      alert("لا يوجد اتصال بالإنترنت حالياً.");
-      return false;
-    }
-
+  window.saveToCloud = async function (silent = false) {
+    if (!db || isBusy || !navigator.onLine) return false;
     isBusy = true;
     try {
-      const payload = (customData !== null && customData !== undefined)
-        ? customData
-        : safeReadLocalStorage(STORAGE_KEY);
-
-      // التحقق من عدم إرسال بيانات غير صالحة
-      if (typeof payload !== "object" || payload === null) {
-        throw new Error("نوع البيانات غير مدعوم للحفظ (يجب أن يكون كائن JSON).");
-      }
-
-      // ملاحظة: استبدلنا merge: true باستبدال الحقل data بالكامل لضمان حذف العناصر المحذوفة محلياً
+      const payload = getFullPayload();
       await setDoc(doc(db, DOC_COLLECTION, DOC_ID), {
         data: payload,
         updatedAt: serverTimestamp()
       });
-
-      console.log("✅ تم الحفظ السحابي بنجاح");
-      alert("تم حفظ البيانات سحابياً بنجاح ☁️✅");
+      if (!silent && typeof showToast === "function") {
+        showToast("☁️✅ تم الحفظ التلقائي السحابي بنجاح");
+      }
       return true;
     } catch (error) {
       console.error("❌ خطأ في الحفظ السحابي:", error);
-      alert("تعذّر الحفظ السحابي، تأكد من الاتصال وصلاحيات Firestore Rules.");
       return false;
     } finally {
       isBusy = false;
     }
   };
 
-// دالة الاسترجاع من السحابة
-window.loadFromCloud = async function (autoReload = true) {
-  if (!db) {
-    alert("لم يتم ضبط إعدادات Firebase بعد.");
-    return null;
-  }
-  if (isBusy) return null;
-  if (!navigator.onLine) {
-    alert("لا يوجد اتصال بالإنترنت حالياً.");
-    return null;
-  }
+  window.loadFromCloud = async function (autoReload = false) {
+    if (!db || isBusy || !navigator.onLine) return null;
+    isBusy = true;
+    try {
+      const snap = await getDoc(doc(db, DOC_COLLECTION, DOC_ID));
+      if (!snap.exists()) return null;
+      const cloudData = snap.data()?.data;
+      if (!cloudData || !Array.isArray(cloudData.links)) return null;
 
-  isBusy = true;
-  try {
-    const snap = await getDoc(doc(db, DOC_COLLECTION, DOC_ID));
-
-    if (!snap.exists()) {
-      alert("لا توجد نسخة محفوظة في السحابة بعد.");
+      localStorage.setItem(LINKS_STORAGE_KEY, JSON.stringify(cloudData.links));
+      if (Array.isArray(cloudData.tombstones)) {
+        localStorage.setItem(TOMBSTONES_STORAGE_KEY, JSON.stringify(cloudData.tombstones));
+      }
+      if (typeof showToast === "function") {
+        showToast("☁️🔄 تمت مزامنة أحدث الروابط من السحابة");
+      }
+      if (autoReload) location.reload();
+      else if (typeof refreshCurrentSectionView === "function") refreshCurrentSectionView();
+      return cloudData;
+    } catch (error) {
+      console.error("❌ خطأ في الاسترجاع السحابي:", error);
       return null;
+    } finally {
+      isBusy = false;
     }
+  };
 
-    const docData = snap.data();
-    if (!docData || docData.data === undefined || docData.data === null) {
-      alert("النسخة المحفوظة في السحابة فارغة أو تالفة.");
-      return null;
+  const originalSetItem = localStorage.setItem.bind(localStorage);
+  localStorage.setItem = function (key, value) {
+    originalSetItem(key, value);
+    if (isConfigured && (key === LINKS_STORAGE_KEY || key === TOMBSTONES_STORAGE_KEY)) {
+      clearTimeout(autoSaveTimer);
+      autoSaveTimer = setTimeout(() => window.saveToCloud(true), 2000);
     }
+  };
 
-    const cloudData = docData.data;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(cloudData));
-
-    console.log("✅ تم استرجاع البيانات من السحابة");
-    alert("تمت مزامنة واسترجاع البيانات من السحابة ☁️🔄");
-
-    if (autoReload) location.reload();
-    return cloudData;
-  } catch (error) {
-    console.error("❌ خطأ في الاسترجاع السحابي:", error);
-    alert("تعذّر الاتصال بالسحابة أو قراءة البيانات.");
-    return null;
-  } finally {
-    isBusy = false;
+  if (isConfigured) {
+    window.addEventListener("load", () => window.loadFromCloud(false));
+    window.addEventListener("online", () => window.saveToCloud(true));
   }
-};
- </script>
+</script>
 </body>
 </html>
-
