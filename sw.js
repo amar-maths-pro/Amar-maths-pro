@@ -1,27 +1,35 @@
-const STATIC_CACHE = 'amar-maths-pro-static-v2';
-const JSON_CACHE = 'amar-maths-pro-json-v2';
+const STATIC_CACHE = 'amar-maths-pro-static-v3';
+const JSON_CACHE = 'amar-maths-pro-json-v3';
 
 const STATIC_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon-192.png',
-  './icon-512.png'
+  './photo_2027-01-01_01-20-51.jpg'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(STATIC_CACHE).then((cache) => cache.addAll(STATIC_ASSETS))
+    caches.open(STATIC_CACHE).then(async (cache) => {
+      for (const asset of STATIC_ASSETS) {
+        try {
+          await cache.add(asset);
+        } catch (err) {
+          console.warn('[SW] Failed to precache:', asset, err);
+        }
+      }
+    })
   );
   self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
+  const validCaches = [STATIC_CACHE, JSON_CACHE];
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => key !== STATIC_CACHE && key !== JSON_CACHE)
+          .filter((key) => !validCaches.includes(key))
           .map((key) => caches.delete(key))
       )
     )
@@ -29,64 +37,69 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-function isCloudOrMutatingRequest(request) {
-  if (request.method !== 'GET') return true;
-  const url = new URL(request.url);
-  return (
-    url.hostname.includes('firestore.googleapis.com') ||
-    url.hostname.includes('firebaseio.com') ||
-    url.hostname.includes('jsonbin.io') ||
-    url.hostname.includes('script.google.com')
-  );
-}
-
 self.addEventListener('fetch', (event) => {
-  const { request } = event;
-  if (isCloudOrMutatingRequest(request)) return;
-
+  const request = event.request;
   const url = new URL(request.url);
-  const isSameOrigin = url.origin === self.location.origin;
-  const isJson = url.pathname.endsWith('.json') || request.headers.get('accept')?.includes('application/json');
 
-  // 1) JSON: Network First + fallback to cache
-  if (isJson) {
+  if (request.method !== 'GET' || !url.protocol.startsWith('http')) {
+    return;
+  }
+
+  const isCloudRequest =
+    url.hostname.includes('jsonbin.io') ||
+    url.hostname.includes('googleapis.com') ||
+    url.hostname.includes('firebaseio.com') ||
+    url.hostname.includes('script.google.com');
+
+  if (isCloudRequest) {
+    return;
+  }
+
+  if (url.pathname.endsWith('.json')) {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response && response.ok) {
+          if (response && response.status === 200) {
             const copy = response.clone();
             caches.open(JSON_CACHE).then((cache) => cache.put(request, copy));
           }
           return response;
         })
-        .catch(async () => {
-          const cached = await caches.match(request);
-          return (
-            cached ||
-            new Response(JSON.stringify({ offline: true, items: [] }), {
-              status: 200,
-              headers: { 'Content-Type': 'application/json; charset=utf-8' }
-            })
-          );
-        })
+        .catch(() => caches.match(request))
     );
     return;
   }
 
-  // 2) Static assets & navigation: Cache First + background update
-  if (isSameOrigin) {
-    event.respondWith(
-      caches.match(request).then((cached) => {
-        const networkFetch = fetch(request)
-          .then((response) => {
-            if (response && response.ok) {
-              const copy = response.clone();
-              caches.open(STATIC_CACHE).then((cache) => cache.put(request, copy));
-            }
-            return response;
-          })
-          .catch(() => cached || null);
+  event.respondWith(
+    caches.match(request).then((cachedResponse) => {
+      if (cachedResponse) {
+        return cachedResponse;
+      }
 
-        
-if (cached) return cached;
-return networkFetch.then((response) => response || caches.match('./index.html'));
+      return fetch(request)
+        .then((networkResponse) => {
+          if (
+            networkResponse &&
+            networkResponse.status === 200 &&
+            url.origin === self.location.origin
+          ) {
+            const copy = networkResponse.clone();
+            caches.open(STATIC_CACHE).then((cache) => cache.put(request, copy));
+          }
+          return networkResponse;
+        })
+        .catch(() => {
+          if (request.mode === 'navigate') {
+            return caches.match('./index.html');
+          }
+          return new Response('', { status: 503, statusText: 'Offline' });
+        });
+    })
+  );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
