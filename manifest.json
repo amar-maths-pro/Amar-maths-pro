@@ -1,7 +1,7 @@
 {
-  "name": "منصة الأستاذ أعمر أعراب | Amar Maths Pro",
+  "name": "Amar Maths Pro | منصة الأستاذ أعمر أعراب",
   "short_name": "Amar Maths",
-  "description": "منصة تعليمية شاملة لمادة الرياضيات للطور المتوسط (1م–4م).",
+  "description": "منصة تعليمية شاملة لمادة الرياضيات للطور المتوسط (1م-4م)",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#09111e",
@@ -9,14 +9,14 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "./photo_2027-01-01_01-20-51.jpg",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/jpeg"
     },
     {
-      "src": "./icon-512.png",
+      "src": "./photo_2027-01-01_01-20-51.jpg",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/jpeg"
     }
   ]
 }
